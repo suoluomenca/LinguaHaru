@@ -36,6 +36,10 @@ _bad_keys = {}
 _KEY_QUARANTINE_TTL = 600   # seconds
 
 
+def openai_client_headers():
+    return {"User-Agent": "LinguaHaru/1.0"}
+
+
 def _split_keys(api_key):
     return [k.strip() for k in (api_key or "").split(",") if k.strip()]
 
@@ -390,7 +394,8 @@ def fetch_models_into_configs(selected_model, api_key, timeout=5):
     keys = _split_keys(api_key)
     try:
         client = OpenAI(api_key=keys[0] if keys else (api_key or "-"),
-                        base_url=base_config["base_url"], timeout=timeout)
+                        base_url=base_config["base_url"], timeout=timeout,
+                        default_headers=openai_client_headers())
         page = client.models.list()
     except Exception as e:
         app_logger.warning(f"Model list fetch failed for {selected_model}: {e}")
@@ -649,7 +654,8 @@ def translate_online(api_key, messages, model, mode_params=None, json_mode=False
         # Initialize API client. An explicit timeout means a stalled request
         # (common under heavy concurrency, e.g. several videos at once) fails and
         # retries in ~90s instead of hanging a worker on the SDK's ~10min default.
-        client = OpenAI(api_key=used_key, base_url=base_url, timeout=90.0, max_retries=0)
+        client = OpenAI(api_key=used_key, base_url=base_url, timeout=90.0,
+                        max_retries=0, default_headers=openai_client_headers())
 
         # Prepare parameters for the API call
         params = {

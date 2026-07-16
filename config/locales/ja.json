@@ -386,5 +386,9 @@
   "China Mirror Hint": "プラグイン/依存関係のダウンロードに清華 PyPI ミラーを強制します。公式サーバーが遅い場合にオン。",
   "China Mirror Label": "プラグイン/依存関係のDLを中国ミラー（清華 PyPI）に強制。回線が悪い/中国本土で有効化",
   "Excel Shrink": "Excel：長いテキストを自動縮小",
-  "Excel Shrink Label": "Excel：長いテキストを自動縮小（訳文が収まらないとき列幅に合わせて縮小。既定はオフ）"
+  "Excel Shrink Label": "Excel：長いテキストを自動縮小（訳文が収まらないとき列幅に合わせて縮小。既定はオフ）",
+  "Japanese Style": "日本語の文体",
+  "Japanese Plain": "常体・普通体",
+  "Japanese Desumasu": "です・ます体",
+  "Japanese Style Tip": "日本語へのファイル翻訳にのみ適用されます。既定ではモデルが判断し、常体・普通体または丁寧なです・ます体を指定できます。"
 }

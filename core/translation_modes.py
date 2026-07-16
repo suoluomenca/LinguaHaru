@@ -108,6 +108,7 @@ def snapshot():
         "tone": str(cfg.get("translation_tone", "") or ""),
         "length": str(cfg.get("translation_length", "") or ""),
         "style": str(cfg.get("translation_style", "") or "").strip(),
+        "japanese_style": str(cfg.get("japanese_style", "") or ""),
         "with_context": bool(cfg.get("translate_with_context", False)),
     }
 

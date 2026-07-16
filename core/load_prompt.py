@@ -80,6 +80,17 @@ def load_prompt(src_lang, dst_lang):
                     adv_parts = [fb]
             if adv_parts:
                 system_prompt = f"{system_prompt}\n" + " ".join(adv_parts)
+
+        except Exception:  # noqa: BLE001
+            pass
+
+        try:
+            if dst_lang == "ja":
+                from core import backend as _backend
+                japanese_style = str(_backend.get_config("japanese_style", "") or "")
+                japanese_hint = (prompt_data.get("japanese_style_hints") or {}).get(japanese_style)
+                if japanese_hint:
+                    system_prompt = f"{system_prompt}\n{japanese_hint}"
         except Exception:  # noqa: BLE001
             pass
 

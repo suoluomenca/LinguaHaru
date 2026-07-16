@@ -399,6 +399,20 @@ class SettingsPage(ScrollArea):
             lambda i: backend.set_config("translation_tone", self._tones[i][0]) if 0 <= i < len(self._tones) else None)
         self.tone_label = BodyLabel(tr("Tone", lang))
         adv_form.addRow(self.tone_label, self.tone_combo)
+        self._japanese_styles = [("", tr("Default", lang)),
+                                 ("plain", tr("Japanese Plain", lang)),
+                                 ("desumasu", tr("Japanese Desumasu", lang))]
+        self.japanese_style_combo = ComboBox()
+        for _v, lbl in self._japanese_styles:
+            self.japanese_style_combo.addItem(lbl)
+        cur_jstyle = config.get("japanese_style", "")
+        for i, (v, _l) in enumerate(self._japanese_styles):
+            if v == cur_jstyle:
+                self.japanese_style_combo.setCurrentIndex(i)
+        self.japanese_style_combo.currentIndexChanged.connect(
+            lambda i: backend.set_config("japanese_style", self._japanese_styles[i][0]) if 0 <= i < len(self._japanese_styles) else None)
+        self.japanese_style_label = BodyLabel(tr("Japanese Style", lang))
+        adv_form.addRow(self.japanese_style_label, self.japanese_style_combo)
         self._lengths = [("", tr("Default", lang)), ("keep", tr("Keep Length", lang)),
                          ("expand", tr("Allow Longer", lang)), ("short", tr("Concise", lang))]
         self.length_combo = ComboBox()
@@ -1095,6 +1109,7 @@ class SettingsPage(ScrollArea):
         self.excel_shrink_label.setText(tr("Excel Shrink", lang))
         self.with_ctx_label.setText(tr("Type Context", lang))
         self.tone_label.setText(tr("Tone", lang))
+        self.japanese_style_label.setText(tr("Japanese Style", lang))
         self.length_label.setText(tr("Length", lang))
         self.style_label.setText(tr("Style Guide", lang))
         self.bi_bold_label.setText(tr("Bilingual Bold", lang))

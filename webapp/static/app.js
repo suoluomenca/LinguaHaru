@@ -593,6 +593,7 @@ async function boot() {
     sel.value = c.translation_mode || "precise";
   }
   if ($("set-tone")) $("set-tone").value = c.translation_tone || "";
+  if ($("set-japanese-style")) $("set-japanese-style").value = c.japanese_style || "";
   if ($("set-length")) $("set-length").value = c.translation_length || "";
   if ($("set-style")) $("set-style").value = c.translation_style || "";
   if ($("set-mask-ph")) $("set-mask-ph").checked = c.mask_placeholders !== false;
@@ -1406,6 +1407,7 @@ $("set-lan-admin").onchange = () => {
 $("set-auto-glossary").onchange = () => saveConfig({ auto_extract_glossary: $("set-auto-glossary").checked });
 if ($("set-translation-mode")) $("set-translation-mode").onchange = () => saveConfig({ translation_mode: $("set-translation-mode").value });
 if ($("set-tone")) $("set-tone").onchange = () => saveConfig({ translation_tone: $("set-tone").value });
+if ($("set-japanese-style")) $("set-japanese-style").onchange = () => saveConfig({ japanese_style: $("set-japanese-style").value });
 if ($("set-length")) $("set-length").onchange = () => saveConfig({ translation_length: $("set-length").value });
 if ($("set-style")) $("set-style").onchange = () => saveConfig({ translation_style: $("set-style").value.trim() });
 if ($("set-mask-ph")) $("set-mask-ph").onchange = () => saveConfig({ mask_placeholders: $("set-mask-ph").checked });

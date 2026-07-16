@@ -434,7 +434,7 @@ def translate_text_simple_stream(text, src_lang, dst_lang, model, use_online, ap
     messages = [{"role": "system", "content": system_prompt},
                 {"role": "user", "content": text}]
     try:
-        from core.llm.online_translation import load_model_config
+        from core.llm.online_translation import load_model_config, openai_client_headers
         from openai import OpenAI
         cfg = load_model_config(model) or {}
         base_url, api_model = cfg.get("base_url"), cfg.get("model")
@@ -457,7 +457,8 @@ def translate_text_simple_stream(text, src_lang, dst_lang, model, use_online, ap
             params["temperature"] = _temp
         if _top_p is not None:
             params["top_p"] = _top_p
-        client = OpenAI(api_key=api_key, base_url=base_url)
+        client = OpenAI(api_key=api_key, base_url=base_url,
+                        default_headers=openai_client_headers())
         acc = ""
         for chunk in client.chat.completions.create(**params):
             usage = getattr(chunk, "usage", None)
