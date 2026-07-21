@@ -1,15 +1,15 @@
 {
-    "version": "6.4",
+    "version": "6.6",
     "url": "https://github.com/YANG-Haruka/LinguaHaru/releases/latest",
-    "notes": "6.4: fixes non-UTF-8 subtitles (GBK/Big5/Shift-JIS/EUC-KR SRT no longer crash) and plugin installs failing with a file-lock (os error 5) when a component is in use. Also bundles everything since 6.3: PPTX 10+ slide fix + long-text auto-shrink, optional Excel auto-shrink toggle, hardened mainland-China downloads, GPU→CPU STT fallback, desktop LAN mode, and BabelDOC security floor (CVE-2026-54071). / 6.4：修复非 UTF-8 字幕（GBK/Big5/日文/韩文 SRT 不再崩溃）和插件安装文件占用报错（os error 5）；并汇总 6.3 以来的全部改动：PPTX 10 页以上错乱修复+长译文自动缩字、可选 Excel 自动缩字开关、国内下载加固、STT GPU→CPU 兜底、桌面版局域网模式、BabelDOC 安全加固（CVE-2026-54071）。",
+    "notes": "6.6: PDF translation no longer dies mid-run downloading fonts (RetryError[ReadTimeout] on networks where github/HF are unreachable) — the PDF plugin now pre-downloads ALL BabelDOC assets (layout model + fonts + CMaps) at install time, visibly and retryably; a drop-in offline font pack (models/babeldoc/assets/) restores assets with zero network; the downloadable PDF model pack (pdf.zip) now includes the previously-missing CMaps. / 6.6：修复 PDF 翻译中途下载字体失败导致整个任务报错（github/HF 不可达网络下的 RetryError 超时）——现在安装 PDF 插件时一次性预下载全部 BabelDOC 资源（版面模型+字体+CMap），失败可见、可重试；离线字体包放入 models/babeldoc/assets/ 即零联网自动补齐；网盘 PDF 模型包（pdf.zip）已补上缺失的 CMap。",
     "assets": {
         "web": {
-            "url": "https://github.com/YANG-Haruka/LinguaHaru/releases/download/v6.4/LinguaHaru-6.4-web-portable.zip",
-            "sha256": "1e86da192ce55286b546d177a838d7ab77190a15200910e32f5bea23af54d72f"
+            "url": "https://github.com/YANG-Haruka/LinguaHaru/releases/download/v6.6/LinguaHaru-6.6-web-portable.zip",
+            "sha256": "70a6ac2caee1855f8371775ea47edb62cb5a79f1280668e2096118107fdc12f8"
         },
         "desktop": {
-            "url": "https://github.com/YANG-Haruka/LinguaHaru/releases/download/v6.4/LinguaHaru-6.4-desktop-portable.zip",
-            "sha256": "e0403481e68ef1ad1ff2a581d4d855215f4e0a5476ed090be5b2a6621466d978"
+            "url": "https://github.com/YANG-Haruka/LinguaHaru/releases/download/v6.6/LinguaHaru-6.6-desktop-portable.zip",
+            "sha256": "bd03ca3bfe3565fc07f987de8c5df977eed34999ebf050ebb080d2bd8beb5b11"
         }
     }
 }
